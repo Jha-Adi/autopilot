@@ -67,17 +67,17 @@ ones.
   extraction, product listing, add-to-cart by name, cart count parsing, and the checkout
   form fill. No `driver.find_element` outside these classes.
 
-- [ ] **11. BaseFlow, FlowResult and the flow registry.**
+- [x] **11. BaseFlow, FlowResult and the flow registry.**
   `flows/base.py` per SPEC 3.
   **Acceptance:** tests prove `FlowResult` serialises to a dict, that a raising flow is
   wrapped into a `FlowError` with status `failed`, and that the registry resolves every
   flow name.
 
-- [ ] **12. LoginFlow + tests.**
+- [x] **12. LoginFlow + tests.**
   `flows/login.py` — valid, invalid and locked-out outcomes.
   **Acceptance:** three unit tests, one per outcome, with page objects mocked.
 
-- [ ] **13. PurchaseFlow + tests.**
+- [x] **13. PurchaseFlow + tests.**
   `flows/purchase.py` — add N items, checkout, assert the confirmation.
   **Acceptance:** tests cover the happy path, a missing confirmation raising `FlowError`,
   and requesting more items than the inventory holds.
