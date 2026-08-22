@@ -61,7 +61,7 @@ ones.
   `is_visible` returning `False` on timeout, dropdown selection, checkbox `check` skipping
   an already-checked box, file upload, and the stale-element retry path in `click`.
 
-- [ ] **10. saucedemo page objects.**
+- [x] **10. saucedemo page objects.**
   `pages/saucedemo.py`: `LoginPage`, `InventoryPage`, `CartPage`, `CheckoutPage` per SPEC 2.2.
   **Acceptance:** unit tests with a mocked driver cover login submission, error text
   extraction, product listing, add-to-cart by name, cart count parsing, and the checkout
