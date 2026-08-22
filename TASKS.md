@@ -129,13 +129,13 @@ ones.
   is HTML, the CSV attachment is present, credentials come from config, and an SMTP error
   raises `NotificationError`. `get_notifier` raises on an unknown name.
 
-- [ ] **22. APScheduler scheduling.**
+- [x] **22. APScheduler scheduling.**
   `core/scheduler.py` per SPEC 5.
   **Acceptance:** tests build a scheduler from a YAML `schedules:` block and assert cron and
   interval triggers are registered with the right args, that `--once` path runs each job
   immediately, and that a raising job is logged without killing the scheduler.
 
-- [ ] **23. CLI.**
+- [x] **23. CLI.**
   `cli.py` and `__main__.py` per SPEC 6 — `run`, `list-flows`, `schedule`, `report`.
   **Acceptance:** tests invoke `main(argv)` directly and assert exit code 0 on success, 1 on
   flow failure, 2 on bad usage; `list-flows` prints every registered flow.
