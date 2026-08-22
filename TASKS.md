@@ -49,7 +49,7 @@ ones.
   the computed delays grow exponentially and are capped at `max_delay` (`time.sleep`
   patched — the test must never actually sleep).
 
-- [ ] **8. RunContext.**
+- [x] **8. RunContext.**
   `core/context.py` per SPEC 1.6.
   **Acceptance:** tests prove the driver is quit on success **and** on exception, that a
   screenshot and page source are written to `artifacts/screenshots/<run_id>/` when a flow
