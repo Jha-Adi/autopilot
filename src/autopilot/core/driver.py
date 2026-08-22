@@ -150,9 +150,17 @@ class DriverFactory:
         driver_cls = getattr(webdriver, spec.driver_attr)
         driver = cast(WebDriver, driver_cls(service=service, options=options))
 
+        # From here on a real browser process exists. If configuring it fails, this method
+        # raises before any caller receives the driver - and RunContext.__exit__ never runs
+        # because __enter__ never completed - so the process would be orphaned. Clean it up
+        # here, where it is still reachable.
         browser = self._config.browser
-        driver.implicitly_wait(browser.implicit_wait)
-        driver.set_page_load_timeout(browser.page_load_timeout)
+        try:
+            driver.implicitly_wait(browser.implicit_wait)
+            driver.set_page_load_timeout(browser.page_load_timeout)
+        except Exception:
+            quit_driver(driver)
+            raise
 
         log_step(
             _log,

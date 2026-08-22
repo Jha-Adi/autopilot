@@ -85,7 +85,26 @@ class Product:
         }
 
 
-class LoginPage(BasePage):
+class ProductComponent:
+    """Locators for the product card, which saucedemo renders identically in two places.
+
+    The inventory listing and the cart both use ``inventory_item_name`` and
+    ``inventory_item_price``. Declaring them once here rather than twice in two page
+    classes is what ``CLAUDE.md`` section 3 means by "extract a shared component": when
+    saucedemo renames that class, exactly one line changes.
+    """
+
+    ITEM_NAME: Locator = (By.CLASS_NAME, "inventory_item_name")
+    ITEM_PRICE: Locator = (By.CLASS_NAME, "inventory_item_price")
+
+
+class ErrorBannerComponent:
+    """Locator for the error banner shared by the login and checkout forms."""
+
+    ERROR: Locator = (By.CSS_SELECTOR, '[data-test="error"]')
+
+
+class LoginPage(ErrorBannerComponent, BasePage):
     """The saucedemo login form."""
 
     BASE_URL = SAUCEDEMO_URL
@@ -94,7 +113,6 @@ class LoginPage(BasePage):
     USERNAME: Locator = (By.ID, "user-name")
     PASSWORD: Locator = (By.ID, "password")
     SUBMIT: Locator = (By.ID, "login-button")
-    ERROR: Locator = (By.CSS_SELECTOR, '[data-test="error"]')
 
     def login(self, username: str, password: str) -> None:
         """Fill the form and submit it.
@@ -137,15 +155,13 @@ class LoginPage(BasePage):
         return self.text_of(self.ERROR)
 
 
-class InventoryPage(BasePage):
+class InventoryPage(ProductComponent, BasePage):
     """The product listing shown after a successful login."""
 
     BASE_URL = SAUCEDEMO_URL
     PATH = "/inventory.html"
 
     ITEM: Locator = (By.CLASS_NAME, "inventory_item")
-    ITEM_NAME: Locator = (By.CLASS_NAME, "inventory_item_name")
-    ITEM_PRICE: Locator = (By.CLASS_NAME, "inventory_item_price")
     ITEM_DESCRIPTION: Locator = (By.CLASS_NAME, "inventory_item_desc")
     ITEM_BUTTON: Locator = (By.CSS_SELECTOR, "button.btn_inventory")
     CART_LINK: Locator = (By.CLASS_NAME, "shopping_cart_link")
@@ -256,15 +272,13 @@ class InventoryPage(BasePage):
         self.select_dropdown(self.SORT_DROPDOWN, text=option_text)
 
 
-class CartPage(BasePage):
+class CartPage(ProductComponent, BasePage):
     """The shopping cart."""
 
     BASE_URL = SAUCEDEMO_URL
     PATH = "/cart.html"
 
     ITEM: Locator = (By.CLASS_NAME, "cart_item")
-    ITEM_NAME: Locator = (By.CLASS_NAME, "inventory_item_name")
-    ITEM_PRICE: Locator = (By.CLASS_NAME, "inventory_item_price")
     ITEM_QUANTITY: Locator = (By.CLASS_NAME, "cart_quantity")
     ITEM_REMOVE: Locator = (By.CSS_SELECTOR, "button.cart_button")
     CHECKOUT: Locator = (By.ID, "checkout")
@@ -328,7 +342,7 @@ class CartPage(BasePage):
         self.click(self.CHECKOUT)
 
 
-class CheckoutPage(BasePage):
+class CheckoutPage(ErrorBannerComponent, BasePage):
     """The three checkout steps: information, overview and confirmation.
 
     saucedemo splits checkout across ``/checkout-step-one.html``,
@@ -346,7 +360,6 @@ class CheckoutPage(BasePage):
     CONTINUE: Locator = (By.ID, "continue")
     FINISH: Locator = (By.ID, "finish")
     CANCEL: Locator = (By.ID, "cancel")
-    ERROR: Locator = (By.CSS_SELECTOR, '[data-test="error"]')
     SUMMARY_SUBTOTAL: Locator = (By.CLASS_NAME, "summary_subtotal_label")
     SUMMARY_TAX: Locator = (By.CLASS_NAME, "summary_tax_label")
     SUMMARY_TOTAL: Locator = (By.CLASS_NAME, "summary_total_label")
