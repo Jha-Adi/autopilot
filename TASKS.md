@@ -82,7 +82,7 @@ ones.
   **Acceptance:** tests cover the happy path, a missing confirmation raising `FlowError`,
   and requesting more items than the inventory holds.
 
-- [ ] **14. books.toscrape page objects.**
+- [x] **14. books.toscrape page objects.**
   `pages/books.py`: `CatalogPage`, `ProductPage`, `PaginationPage` per SPEC 2.3, including
   the rating word -> integer mapping and price string -> float parsing.
   **Acceptance:** tests cover record extraction from a mocked card list, the rating map,

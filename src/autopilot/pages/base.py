@@ -115,8 +115,13 @@ class BasePage(ABC):
         return self.driver.current_url
 
     @property
-    def title(self) -> str:
-        """The current page title."""
+    def page_title(self) -> str:
+        """The browser tab title.
+
+        Named ``page_title`` rather than ``title`` so that a page object is free to expose
+        its own content title - a product's name, say - as ``title()`` without silently
+        shadowing a property and returning a bound method to a surprised caller.
+        """
         return self.driver.title
 
     @property
