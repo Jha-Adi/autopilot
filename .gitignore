@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Secrets - never commit
+.env
+*.pem
+*.key
+
+# Runtime output
+artifacts/
+reports/
+*.db
+*.sqlite
+*.sqlite3
+logs/
+*.log
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Downloaded drivers
+.wdm/
+downloads/

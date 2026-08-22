@@ -6,7 +6,7 @@ ones.
 
 ---
 
-- [ ] **1. Scaffold the package and tooling.**
+- [x] **1. Scaffold the package and tooling.**
   `pyproject.toml` (setuptools, src layout, `autopilot` console script), `requirements.txt`,
   `requirements-dev.txt`, `setup.cfg` for flake8, `mypy.ini`, `pytest.ini` with the `e2e`
   marker registered, `.gitignore` (`.env`, `artifacts/`, `reports/`, `*.db`, `__pycache__`),
