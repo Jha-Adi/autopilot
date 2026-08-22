@@ -36,7 +36,7 @@ ones.
   that a `webdriver-manager` failure falls back to Selenium Manager; and that an unknown
   browser name raises `ConfigError`.
 
-- [ ] **6. Wait helper.**
+- [x] **6. Wait helper.**
   `core/waits.py` per SPEC 1.4.
   **Acceptance:** tests use a mocked `WebDriverWait` to prove each helper passes the right
   `expected_conditions` and that a `TimeoutException` becomes an `ElementNotFoundError`
