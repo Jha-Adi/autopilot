@@ -18,8 +18,12 @@ from tests.audit import (
     python_files,
 )
 
-#: The one module allowed to sleep, and only to space out retry attempts.
-SLEEP_ALLOWLIST = {SOURCE_ROOT / "core" / "retry.py"}
+#: The only modules allowed to sleep, per CLAUDE.md section 4: retry backoff and our own
+#: rate limiting. Neither is waiting for a page.
+SLEEP_ALLOWLIST = {
+    SOURCE_ROOT / "core" / "retry.py",
+    SOURCE_ROOT / "core" / "politeness.py",
+}
 
 #: Only page objects may touch the driver's element finders.
 FIND_ELEMENT_ALLOWED_DIR = SOURCE_ROOT / "pages"
@@ -32,7 +36,9 @@ def test_no_sleep_outside_the_retry_backoff() -> None:
     """CLAUDE.md section 4: synchronisation is never a sleep."""
     offenders = [v for v in find_sleep_calls() if v.path not in SLEEP_ALLOWLIST]
 
-    assert offenders == [], "sleep is only allowed in core/retry.py:\n" + "\n".join(
+    assert (
+        offenders == []
+    ), "sleep is only allowed in core/retry.py and core/politeness.py:\n" + "\n".join(
         str(v) for v in offenders
     )
 

@@ -55,7 +55,7 @@ ones.
   screenshot and page source are written to `artifacts/screenshots/<run_id>/` when a flow
   raises, and that the original exception still propagates.
 
-- [ ] **9. BasePage.**
+- [x] **9. BasePage.**
   `pages/base.py` per SPEC 2.1, plus the `Locator` type alias.
   **Acceptance:** tests with a mocked driver cover `open`, `click`, `type_text`, `text_of`,
   `is_visible` returning `False` on timeout, dropdown selection, checkbox `check` skipping

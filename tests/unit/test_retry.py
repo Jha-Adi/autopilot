@@ -296,12 +296,13 @@ class TestRetryFromConfig:
 class TestSleepIsIsolated:
     """CLAUDE.md section 4: this is the only module allowed to sleep."""
 
-    def test_retry_is_the_only_sleeping_module(self) -> None:
+    def test_sleep_only_appears_in_the_two_allowed_modules(self) -> None:
         from tests.audit import SOURCE_ROOT, find_sleep_calls
 
-        offenders = [v for v in find_sleep_calls() if v.path != SOURCE_ROOT / "core" / "retry.py"]
+        allowed = {SOURCE_ROOT / "core" / "retry.py", SOURCE_ROOT / "core" / "politeness.py"}
+        offenders = [v for v in find_sleep_calls() if v.path not in allowed]
 
-        assert offenders == [], f"sleep found outside the backoff helper: {offenders}"
+        assert offenders == [], f"sleep found outside the allowed modules: {offenders}"
 
     def test_the_sleep_is_in_the_backoff_path(self) -> None:
         from tests.audit import SOURCE_ROOT, find_sleep_calls

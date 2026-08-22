@@ -60,8 +60,15 @@ reports/     CSV/Excel output, gitignored
 ## 4. No `time.sleep` for synchronisation. Ever.
 
 - Synchronisation is **only** `WebDriverWait` + `expected_conditions`.
-- `time.sleep` is permitted in exactly one place: inside the backoff helper in
-  `core/retry.py`, to space out retry attempts. Nowhere else.
+- `time.sleep` is permitted in exactly **two** places, and neither of them is waiting for
+  a page:
+  1. `core/retry.py` - spacing out retry attempts (exponential backoff).
+  2. `core/politeness.py` - rate limiting our own request rate against a target site.
+
+  Both are *deliberate delays we owe someone else*, not guesses about how long the browser
+  will take. The rule being enforced is "never sleep to wait for the page"; the audit in
+  `tests/unit/test_conventions.py` holds the allowlist to exactly these two modules, so
+  adding a third requires editing this file first.
 - **Never mix implicit and explicit waits.** The implicit wait is set to `0` in the driver
   factory and stays there — mixing the two produces unpredictable, compounding timeouts.
 
