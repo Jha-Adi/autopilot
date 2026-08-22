@@ -18,7 +18,7 @@ ones.
   **Acceptance:** a unit test asserts every emitted line is valid JSON and carries
   `run_id`, `event` and `level`; `extra` fields survive into the payload.
 
-- [ ] **3. Config loader.**
+- [x] **3. Config loader.**
   `core/config.py` per SPEC 1.1: dataclasses, YAML load, `.env` overlay, `AUTOPILOT_*`
   env mapping, `window_size` parsing, validation.
   **Acceptance:** tests cover defaults, YAML override, env override precedence, a bad
