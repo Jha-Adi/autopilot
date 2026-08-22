@@ -29,7 +29,7 @@ ones.
   **Acceptance:** `Config.load("configs/default.yaml")` round-trips with no error and a
   test asserts the shipped file stays loadable.
 
-- [ ] **5. Driver factory.**
+- [x] **5. Driver factory.**
   `core/driver.py` per SPEC 1.3.
   **Acceptance:** unit tests patch `webdriver.Chrome` and assert the options contain
   `--headless=new`, the window size and the user agent; that `implicitly_wait(0)` is called;
