@@ -7,7 +7,7 @@ React form, and tells you when any of it changes.
 <p align="left">
   <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-blue">
   <img alt="Selenium 4" src="https://img.shields.io/badge/selenium-4.x-43B02A">
-  <img alt="tests 593" src="https://img.shields.io/badge/tests-593-brightgreen">
+  <img alt="tests 620" src="https://img.shields.io/badge/tests-620-brightgreen">
   <img alt="coverage 96%" src="https://img.shields.io/badge/coverage-96%25-brightgreen">
 </p>
 
@@ -58,7 +58,8 @@ committed and no driver path is hard-coded.
         └────────────────────────────┬─────────────────────────────┘
                                      │ page objects only
         ┌────────────────────────────▼─────────────────────────────┐
-        │  pages/     8 page objects, 71 locators                  │
+        │  pages/     8 page objects + 2 shared components         │
+        │             68 locators, each declared exactly once      │
         │             the ONLY place find_element is allowed       │
         └────────────────────────────┬─────────────────────────────┘
                                      │ WaitHelper
@@ -202,18 +203,24 @@ class and one registry line, with no flow changes.
 
 ```bash
 python scripts/check.py          # black + flake8 + mypy + pytest with the coverage gate
-pytest -m "not e2e"              # 580 unit tests, no browser, no network
+pytest -m "not e2e"              # 607 unit tests, no browser, no network
 pytest -m e2e                    # 13 live-browser tests, auto-skipped without a browser
 ```
 
-| | Count |
-| --- | --- |
-| Total tests | **593** |
-| Unit tests (mocked WebDriver) | **580** |
-| End-to-end tests (real browser) | **13** |
-| Line coverage | **96%** |
-| Page objects / locators | **8 / 71** |
-| Flows | **5** |
+| | Count | How to check |
+| --- | --- | --- |
+| Total tests | **620** | `pytest --collect-only -q` |
+| Unit tests (mocked WebDriver) | **607** | `pytest -m "not e2e" --collect-only -q` |
+| End-to-end tests (real browser) | **13** | `pytest -m e2e --collect-only -q` |
+| Line coverage | **96%** | `pytest -m "not e2e" --cov` |
+| Flows | **5** | `autopilot list-flows` |
+| Page objects (+ shared components) | **8 (+2)** | `pages/` |
+| Locators, each declared once | **68** | `tests/unit/test_hardening.py` |
+| Catalogue walked by `scrape` | **1000 books / 50 pages** | live pager reports `Page 1 of 50`, 20 cards per page |
+
+All 13 e2e tests pass against the live sites, and the suite was run **five times
+consecutively with zero flakes** and zero orphaned browser processes — see
+[HARDENING.md](HARDENING.md).
 
 The unit suite passes **with no browser installed and no network access** — an autouse
 fixture stubs `webdriver-manager` so an accidental real driver download fails fast instead
@@ -233,6 +240,11 @@ not mistaken for a call:
 - no string literal assigned to a credential-shaped name,
 - no automation target outside the approved list,
 - a docstring on every module.
+
+A second layer in `tests/unit/test_hardening.py` guards the findings from the
+[pre-merge audit](HARDENING.md): the driver cannot be created outside a guaranteed-teardown
+path, `driver.get()` cannot be called outside `BasePage.open()` (which is what applies
+robots.txt and rate limiting), and no selector may be declared by two page classes.
 
 ## Docker
 
@@ -264,8 +276,9 @@ src/autopilot/
   notify/     base · console · email
   cli.py      argparse entry point
   runner.py   the one path a flow is run through
-tests/unit/   580 tests, WebDriver fully mocked
+tests/unit/   607 tests, WebDriver fully mocked
 tests/e2e/    13 tests, real headless browser
+tests/audit.py  AST helpers the convention guards are built on
 configs/      validated YAML
 scripts/      check.py — the quality gate CI runs
 ```

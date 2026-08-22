@@ -159,3 +159,102 @@ class TestSuiteSplit:
 
         assert "autouse=True" in conftest
         assert "_chrome_manager" in conftest
+
+
+class TestReadmeNumbers:
+    """The README's counts must be provable from the repository.
+
+    A README that claims 614 tests when there are 580 is worse than one that claims
+    nothing: it is the first thing anyone checks, and being wrong there makes every other
+    claim suspect. These assertions derive the numbers rather than restating them.
+    """
+
+    @staticmethod
+    @pytest.fixture(scope="class")
+    def readme() -> str:
+        """The README text."""
+        return (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+
+    def test_the_flow_count_matches_the_registry(self, readme: str) -> None:
+        from autopilot.flows import available_flows
+
+        assert f"| Flows | **{len(available_flows())}** |" in readme
+
+    def test_every_flow_is_documented(self, readme: str) -> None:
+        from autopilot.flows import available_flows
+
+        for name in available_flows():
+            assert f"**`{name}`**" in readme, f"flow {name!r} is missing from the README table"
+
+    def test_the_page_object_count_matches_the_source(self, readme: str) -> None:
+        import importlib
+        import inspect
+        import pkgutil
+
+        import autopilot.pages
+        from autopilot.pages.base import BasePage
+
+        pages = {
+            obj.__name__
+            for module_info in pkgutil.iter_modules(autopilot.pages.__path__)
+            for _name, obj in vars(
+                importlib.import_module(f"autopilot.pages.{module_info.name}")
+            ).items()
+            if inspect.isclass(obj) and issubclass(obj, BasePage) and obj is not BasePage
+        }
+
+        assert f"**{len(pages)} (+2)**" in readme, f"the README should claim {len(pages)} pages"
+
+    def test_the_locator_count_matches_the_source(self, readme: str) -> None:
+        import importlib
+        import inspect
+        import pkgutil
+
+        import autopilot.pages
+
+        total = 0
+        for module_info in pkgutil.iter_modules(autopilot.pages.__path__):
+            module = importlib.import_module(f"autopilot.pages.{module_info.name}")
+            for _name, obj in vars(module).items():
+                if not inspect.isclass(obj) or obj.__module__ != module.__name__:
+                    continue
+                total += sum(
+                    1
+                    for attribute, value in vars(obj).items()
+                    if attribute.isupper() and isinstance(value, tuple) and len(value) == 2
+                )
+
+        assert f"| **{total}** |" in readme, f"the README should claim {total} locators"
+
+    def test_the_test_counts_match_what_pytest_collects(self, readme: str) -> None:
+        import re
+        import subprocess
+
+        def collected(marker: list[str]) -> int:
+            output = subprocess.run(
+                ["python", "-m", "pytest", "--collect-only", "-q", *marker],
+                cwd=REPO_ROOT,
+                capture_output=True,
+                text=True,
+                check=False,
+            ).stdout
+            match = re.search(r"(\d+)(?:/\d+)? tests collected", output)
+            assert match, f"could not parse pytest output: {output[-300:]}"
+            return int(match.group(1))
+
+        total = collected([])
+        unit = collected(["-m", "not e2e"])
+        e2e = collected(["-m", "e2e"])
+
+        assert unit + e2e == total, "the unit/e2e split does not account for every test"
+        assert f"| Total tests | **{total}** |" in readme
+        assert f"| Unit tests (mocked WebDriver) | **{unit}** |" in readme
+        assert f"| End-to-end tests (real browser) | **{e2e}** |" in readme
+
+    def test_the_coverage_floor_is_consistent_everywhere(self, readme: str) -> None:
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        check_script = (REPO_ROOT / "scripts" / "check.py").read_text(encoding="utf-8")
+
+        assert "--cov-fail-under=85" in workflow
+        assert "COVERAGE_FLOOR = 85" in check_script
+        assert "85%+ coverage" in (REPO_ROOT / "CLAUDE.md").read_text(encoding="utf-8")
