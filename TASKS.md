@@ -42,7 +42,7 @@ ones.
   `expected_conditions` and that a `TimeoutException` becomes an `ElementNotFoundError`
   naming the locator.
 
-- [ ] **7. Retry decorator.**
+- [x] **7. Retry decorator.**
   `core/retry.py` per SPEC 1.5.
   **Acceptance:** tests prove it retries the listed exceptions, gives up after `attempts`,
   re-raises the original exception, does **not** retry a non-retryable exception, and that
