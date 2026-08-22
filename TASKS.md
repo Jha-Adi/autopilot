@@ -13,7 +13,7 @@ ones.
   `.env.example`, and empty `__init__.py` for every subpackage.
   **Acceptance:** `pip install -e .` succeeds and `python -c "import autopilot"` works.
 
-- [ ] **2. Exceptions and structured JSON logging.**
+- [x] **2. Exceptions and structured JSON logging.**
   `core/exceptions.py` and `core/logging.py` per SPEC 1.7 and 1.2.
   **Acceptance:** a unit test asserts every emitted line is valid JSON and carries
   `run_id`, `event` and `level`; `extra` fields survive into the payload.
