@@ -140,18 +140,18 @@ ones.
   **Acceptance:** tests invoke `main(argv)` directly and assert exit code 0 on success, 1 on
   flow failure, 2 on bad usage; `list-flows` prints every registered flow.
 
-- [ ] **24. Dockerfile and .dockerignore.**
+- [x] **24. Dockerfile and .dockerignore.**
   Based on `selenium/standalone-chrome`, installing the package and running the CLI.
   **Acceptance:** the Dockerfile lints clean by inspection, pins a base image tag, runs as a
   non-root user and sets `PYTHONUNBUFFERED=1`.
 
-- [ ] **25. GitHub Actions CI.**
+- [x] **25. GitHub Actions CI.**
   `.github/workflows/ci.yml`: `black --check`, `flake8`, `mypy src`,
   `pytest -m "not e2e" --cov --cov-fail-under=85`, then a separate e2e job in headless
   Chrome.
   **Acceptance:** the workflow parses as valid YAML in a test and contains all five steps.
 
-- [ ] **26. E2E test suite.**
+- [x] **26. E2E test suite.**
   `tests/e2e/` — real headless browser tests for login, purchase, and a bounded catalogue
   scrape, all marked `@pytest.mark.e2e` and skipped automatically when no browser is present.
   **Acceptance:** `pytest -m "not e2e"` never launches a browser; `pytest -m e2e` collects
