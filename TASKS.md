@@ -157,7 +157,7 @@ ones.
   **Acceptance:** `pytest -m "not e2e"` never launches a browser; `pytest -m e2e` collects
   the suite.
 
-- [ ] **27. README.**
+- [x] **27. README.**
   Architecture diagram, flow table, install/run instructions, CLI reference, the design
   rationale for the Page Object Model and explicit waits, and a demo GIF placeholder.
   **Acceptance:** every command in the README has been run and works as printed.
