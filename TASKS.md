@@ -93,19 +93,19 @@ ones.
   **Acceptance:** tests prove it walks every page until `has_next()` is false, respects
   `max_pages`, aggregates all records, and contains **no** `time.sleep` used as a wait.
 
-- [ ] **16. pandas normalisation.**
+- [x] **16. pandas normalisation.**
   `storage/normalise.py` per SPEC 4.
   **Acceptance:** tests prove the column order is stable, prices become floats, ratings
   become ints, an empty record list yields an empty DataFrame with the right columns, and
   the module contains no `iterrows` / `.apply(axis=1)`.
 
-- [ ] **17. SQLite storage.**
+- [x] **17. SQLite storage.**
   `storage/models.py` and `storage/repository.py` per SPEC 4.
   **Acceptance:** tests against an in-memory SQLite prove `save_run` writes one `runs` row
   and N `records` rows, `latest_snapshot` returns the newest run's records, and
   `runs_for` orders newest first.
 
-- [ ] **18. CSV and Excel exporters.**
+- [x] **18. CSV and Excel exporters.**
   `storage/exporters.py` per SPEC 4.
   **Acceptance:** tests write to a `tmp_path`, read the CSV back with pandas, and open the
   workbook with `openpyxl` to assert the frozen header row and the bold header style.
