@@ -1,0 +1,96 @@
+# AutoPilot default configuration.
+#
+# Every key here is validated against the dataclasses in autopilot/core/config.py, so a
+# typo fails the run instead of being silently ignored. Override any value at runtime with
+# AUTOPILOT_<SECTION>__<KEY>, e.g. AUTOPILOT_BROWSER__HEADLESS=false.
+#
+# Secrets do NOT belong in this file. They live in .env - see .env.example.
+
+browser:
+  name: chrome
+  headless: true
+  window_size: "1920x1080"
+  user_agent: null
+  download_dir: artifacts/downloads
+  page_load_timeout: 30
+  # Must stay 0. Mixing implicit and explicit waits compounds timeouts unpredictably.
+  implicit_wait: 0
+
+waits:
+  default_timeout: 10
+  poll_frequency: 0.5
+
+retry:
+  attempts: 3
+  base_delay: 0.5
+  max_delay: 8.0
+  jitter: 0.1
+
+paths:
+  artifacts: artifacts/screenshots
+  reports: reports
+  database_url: "sqlite:///autopilot.db"
+
+politeness:
+  # Seconds to pause between page loads. This is rate limiting, not synchronisation.
+  request_delay: 0.5
+  respect_robots: true
+  user_agent_contact: "autopilot-bot (+https://github.com/example/autopilot)"
+
+notify:
+  backend: console
+  subject_prefix: "[AutoPilot]"
+
+# Free-form per-flow settings. Each flow reads its own block via config.flow_settings(name).
+flows:
+  login:
+    base_url: "https://www.saucedemo.com"
+    # Username comes from SAUCEDEMO_USERNAME in .env; this only names the expectation.
+    expect: success
+
+  purchase:
+    base_url: "https://www.saucedemo.com"
+    item_count: 3
+    first_name: Ada
+    last_name: Lovelace
+    postal_code: "E1 6AN"
+
+  scrape:
+    base_url: "https://books.toscrape.com"
+    # null walks the whole 50-page catalogue (1000 books).
+    max_pages: null
+    export: true
+
+  form:
+    base_url: "https://demoqa.com"
+    first_name: Ada
+    last_name: Lovelace
+    email: ada@example.com
+    gender: Female
+    mobile: "9876543210"
+    date_of_birth: "10 Dec 1815"
+    subjects: ["Maths", "Computer Science"]
+    hobbies: ["Reading", "Music"]
+    address: "12 Analytical Engine Way"
+    state: NCR
+    city: Delhi
+
+  monitor:
+    base_url: "https://books.toscrape.com"
+    max_pages: 3
+    # Alert only when the diff is non-empty.
+    alert_on_no_change: false
+
+# APScheduler jobs. trigger is 'cron' or 'interval'; remaining keys are passed straight
+# through to the trigger, so anything APScheduler accepts works here.
+schedules:
+  - name: nightly-catalogue-scrape
+    flow: scrape
+    trigger: cron
+    hour: 2
+    minute: 30
+
+  - name: price-monitor
+    flow: monitor
+    trigger: interval
+    hours: 6

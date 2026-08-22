@@ -24,7 +24,7 @@ ones.
   **Acceptance:** tests cover defaults, YAML override, env override precedence, a bad
   `window_size`, an unknown key, and `implicit_wait != 0` all raising `ConfigError`.
 
-- [ ] **4. `configs/default.yaml`.**
+- [x] **4. `configs/default.yaml`.**
   Every section from SPEC 1.1 plus a `schedules:` block and a `notify:` block.
   **Acceptance:** `Config.load("configs/default.yaml")` round-trips with no error and a
   test asserts the shipped file stays loadable.
