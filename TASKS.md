@@ -88,7 +88,7 @@ ones.
   **Acceptance:** tests cover record extraction from a mocked card list, the rating map,
   price parsing (including a mangled price), `has_next` at the last page, and `page_count`.
 
-- [ ] **15. ScrapeCatalogFlow with pagination.**
+- [x] **15. ScrapeCatalogFlow with pagination.**
   `flows/scrape.py` per SPEC 3.3, with `max_pages` and `politeness.request_delay`.
   **Acceptance:** tests prove it walks every page until `has_next()` is false, respects
   `max_pages`, aggregates all records, and contains **no** `time.sleep` used as a wait.
