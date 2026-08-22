@@ -68,7 +68,9 @@ def compute_delay(
     Returns:
         Seconds to wait before the next attempt.
     """
-    exponential = base_delay * (2 ** (attempt - 1))
+    # 2.0 rather than 2: int ** int is typed as Any (a negative exponent yields a
+    # float), which would silently widen this function's return type.
+    exponential = base_delay * (2.0 ** (attempt - 1))
     capped = min(exponential, max_delay)
     if jitter <= 0:
         return capped
