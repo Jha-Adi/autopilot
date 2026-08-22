@@ -116,14 +116,14 @@ ones.
   **Acceptance:** tests cover the full fill sequence with a mocked page, the confirmation
   round-trip, and uploading a missing file raising `FlowError`.
 
-- [ ] **20. MonitorFlow with snapshot diffing.**
+- [x] **20. MonitorFlow with snapshot diffing.**
   `flows/monitor.py` per SPEC 3.5 — `diff_snapshots(old, new)` returning added / removed /
   changed.
   **Acceptance:** tests cover a first run with no prior snapshot, no change, an added
   record, a removed record, and a price change; and that a non-empty diff triggers exactly
   one notifier call.
 
-- [ ] **21. Notifiers.**
+- [x] **21. Notifiers.**
   `notify/base.py`, `notify/console.py`, `notify/email.py`, `get_notifier` registry.
   **Acceptance:** tests patch `smtplib.SMTP` and assert the message is multipart, the body
   is HTML, the CSV attachment is present, credentials come from config, and an SMTP error

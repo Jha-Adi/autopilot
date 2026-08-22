@@ -17,6 +17,7 @@ from autopilot.flows.base import (
 )
 from autopilot.flows.form import FormFlow
 from autopilot.flows.login import LoginFlow
+from autopilot.flows.monitor import MonitorFlow
 from autopilot.flows.purchase import PurchaseFlow
 from autopilot.flows.scrape import ScrapeCatalogFlow
 
@@ -26,6 +27,7 @@ __all__ = [
     "FlowResult",
     "FormFlow",
     "LoginFlow",
+    "MonitorFlow",
     "PurchaseFlow",
     "ScrapeCatalogFlow",
     "available_flows",
