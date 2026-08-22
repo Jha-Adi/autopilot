@@ -15,7 +15,7 @@ import datetime as dt
 import types
 import uuid
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from selenium.webdriver.remote.webdriver import WebDriver
 
@@ -134,7 +134,7 @@ class RunContext:
         exc_type: type[BaseException] | None,
         exc: BaseException | None,
         traceback: types.TracebackType | None,
-    ) -> bool:
+    ) -> Literal[False]:
         """Capture artifacts on failure, then always quit the driver.
 
         The driver is quit in a ``finally``, so an exception raised while capturing
@@ -146,8 +146,9 @@ class RunContext:
             traceback: The exception's traceback, if any.
 
         Returns:
-            ``False`` always - the original exception keeps propagating. Swallowing it here
-            would turn a failed run into a silently successful one.
+            ``False`` always. The type is ``Literal[False]`` rather than ``bool`` so the
+            type checker can prove this context manager never swallows an exception -
+            doing so would turn a failed run into a silently successful one.
         """
         self._finished_at = dt.datetime.now(dt.timezone.utc)
         try:
@@ -211,7 +212,7 @@ class RunContext:
             log_step(self.log, "artifacts.page_source_failed", level=30, error=str(exc))
 
         if written:
-            log_step(self.log, "artifacts.captured", label=label, **written)
+            log_step(self.log, "artifacts.captured", label=label, artifacts=written)
         return written
 
     def step(self, event: str, **fields: Any) -> None:
