@@ -137,7 +137,7 @@ class TestNavigation:
 
     def test_properties_delegate_to_the_driver(self, page: DemoPage) -> None:
         assert page.current_url == "https://www.saucedemo.com/inventory.html"
-        assert page.title == "Swag Labs"
+        assert page.page_title == "Swag Labs"
         assert page.page_source == "<html></html>"
 
 
