@@ -5,6 +5,7 @@ retryable flows. It logs in, buys things, scrapes a 1000-book catalogue, fills a
 React form, and tells you when any of it changes.
 
 <p align="left">
+  <a href="https://github.com/Jha-Adi/autopilot/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Jha-Adi/autopilot/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-blue">
   <img alt="Selenium 4" src="https://img.shields.io/badge/selenium-4.x-43B02A">
   <img alt="tests 620" src="https://img.shields.io/badge/tests-620-brightgreen">
@@ -29,7 +30,7 @@ React form, and tells you when any of it changes.
 ## Quick start
 
 ```bash
-git clone https://github.com/example/autopilot && cd autopilot
+git clone https://github.com/Jha-Adi/autopilot && cd autopilot
 python -m pip install -e ".[dev]"
 cp .env.example .env          # saucedemo's public demo credentials
 

@@ -42,7 +42,8 @@ dev = [
 autopilot = "autopilot.cli:main"
 
 [project.urls]
-Source = "https://github.com/example/autopilot"
+Source = "https://github.com/Jha-Adi/autopilot"
+Issues = "https://github.com/Jha-Adi/autopilot/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
