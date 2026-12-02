@@ -158,7 +158,7 @@ The testing toolchain.
 
 - **pytest** runs the tests.
 - **pytest-mock** provides the `mocker` fixture, which replaces a real object with a fake
-  one. This is how 607 tests run **without ever opening a browser**.
+  one. This is how 610 tests run **without ever opening a browser**.
 - **pytest-cov** measures **coverage** — what percentage of the source the tests actually
   execute. This project sits at 96%.
 
@@ -300,7 +300,7 @@ Pro1/
     │
     └── tests/
         ├── audit.py           AST helpers the convention guards are built on
-        ├── unit/              607 tests, WebDriver fully mocked, no network
+        ├── unit/              610 tests, WebDriver fully mocked, no network
         │   ├── conftest.py    Autouse fixture blocking real driver downloads
         │   ├── test_conventions.py  Turns CLAUDE.md rules into build failures
         │   ├── test_hardening.py    Guards the HARDENING.md findings
@@ -1778,7 +1778,7 @@ Enforced by AST scan.
 
 | Suite | Count | What it does |
 | ----- | ----- | ------------ |
-| `tests/unit/` | 607 | WebDriver fully mocked. **No browser, no network.** |
+| `tests/unit/` | 610 | WebDriver fully mocked. **No browser, no network.** |
 | `tests/e2e/` | 13 | A real headless browser against the real sites |
 
 ```bash
@@ -1790,7 +1790,7 @@ python scripts/check.py # the full gate: black + flake8 + mypy + pytest + covera
 The `e2e` marker is declared in `pytest.ini`, and `--strict-markers` means a typo in a
 marker name is an error rather than a silently ignored test.
 
-### How 607 tests run without a browser
+### How 610 tests run without a browser
 
 `tests/unit/conftest.py` has an **autouse fixture** — one that applies to every test in the
 directory without being asked for:

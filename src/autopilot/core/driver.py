@@ -39,7 +39,21 @@ COMMON_ARGUMENTS: Final[tuple[str, ...]] = (
     "--disable-extensions",
     "--disable-notifications",
     "--disable-popup-blocking",
+    # See PASSWORD_MANAGER_PREFS. Chrome honours only the last --disable-features switch,
+    # so any further feature to disable must be appended to this one, not added beside it.
+    "--disable-features=PasswordLeakDetection",
 )
+
+#: Preferences that switch off Chrome's password manager and its breach check. Logging in
+#: to saucedemo with its public demo password makes Chrome open a "Change your password"
+#: bubble. The bubble is browser UI, not page DOM: it never shows in a screenshot or the
+#: page source, and Selenium raises no "click intercepted" error, but while it is open
+#: clicks on the page silently do nothing. Every flow that clicks after a login breaks.
+PASSWORD_MANAGER_PREFS: Final[dict[str, bool]] = {
+    "credentials_enable_service": False,
+    "profile.password_manager_enabled": False,
+    "profile.password_manager_leak_detection": False,
+}
 
 #: Selenium 4's headless mode. The old ``--headless`` is a different, less capable
 #: implementation that mis-renders some pages.
@@ -219,6 +233,7 @@ class DriverFactory:
                 "download.directory_upgrade": True,
                 "safebrowsing.enabled": True,
                 "profile.default_content_setting_values.notifications": 2,
+                **PASSWORD_MANAGER_PREFS,
             },
         )
         options.add_experimental_option("excludeSwitches", ["enable-automation"])

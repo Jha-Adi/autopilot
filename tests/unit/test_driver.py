@@ -16,6 +16,7 @@ from autopilot.core.config import BrowserConfig, Config
 from autopilot.core.driver import (
     COMMON_ARGUMENTS,
     HEADLESS_ARGUMENT,
+    PASSWORD_MANAGER_PREFS,
     DriverFactory,
     quit_driver,
 )
@@ -90,6 +91,28 @@ class TestOptions:
         assert prefs["download.default_directory"] == str(target.resolve())
         assert prefs["download.prompt_for_download"] is False
         assert target.is_dir()
+
+    @pytest.mark.parametrize("browser", ["chrome", "edge"])
+    def test_password_manager_and_breach_check_are_disabled(
+        self, browser: str, tmp_path: Path
+    ) -> None:
+        # Chrome's breach-warning bubble swallows every click made after a saucedemo login.
+        config = Config(browser=BrowserConfig(name=browser, download_dir=tmp_path / "d"))
+
+        options = DriverFactory(config).build_options()
+
+        prefs = options.experimental_options["prefs"]
+        assert prefs["credentials_enable_service"] is False
+        assert prefs["profile.password_manager_enabled"] is False
+        assert prefs["profile.password_manager_leak_detection"] is False
+        assert PASSWORD_MANAGER_PREFS.items() <= prefs.items()
+        assert "--disable-features=PasswordLeakDetection" in arguments_of(options)
+
+    def test_only_one_disable_features_switch(self, config: Config) -> None:
+        # Chrome keeps only the last --disable-features switch, silently dropping the rest.
+        arguments = arguments_of(DriverFactory(config).build_options())
+
+        assert sum(argument.startswith("--disable-features=") for argument in arguments) == 1
 
     def test_edge_options_are_built_for_edge(self, tmp_path: Path) -> None:
         config = Config(browser=BrowserConfig(name="edge", download_dir=tmp_path / "d"))

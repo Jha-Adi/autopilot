@@ -8,7 +8,7 @@ React form, and tells you when any of it changes.
   <a href="https://github.com/Jha-Adi/autopilot/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Jha-Adi/autopilot/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-blue">
   <img alt="Selenium 4" src="https://img.shields.io/badge/selenium-4.x-43B02A">
-  <img alt="tests 620" src="https://img.shields.io/badge/tests-620-brightgreen">
+  <img alt="tests 623" src="https://img.shields.io/badge/tests-623-brightgreen">
   <img alt="coverage 96%" src="https://img.shields.io/badge/coverage-96%25-brightgreen">
 </p>
 
@@ -207,14 +207,14 @@ class and one registry line, with no flow changes.
 
 ```bash
 python scripts/check.py          # black + flake8 + mypy + pytest with the coverage gate
-pytest -m "not e2e"              # 607 unit tests, no browser, no network
+pytest -m "not e2e"              # 610 unit tests, no browser, no network
 pytest -m e2e                    # 13 live-browser tests, auto-skipped without a browser
 ```
 
 | | Count | How to check |
 | --- | --- | --- |
-| Total tests | **620** | `pytest --collect-only -q` |
-| Unit tests (mocked WebDriver) | **607** | `pytest -m "not e2e" --collect-only -q` |
+| Total tests | **623** | `pytest --collect-only -q` |
+| Unit tests (mocked WebDriver) | **610** | `pytest -m "not e2e" --collect-only -q` |
 | End-to-end tests (real browser) | **13** | `pytest -m e2e --collect-only -q` |
 | Line coverage | **96%** | `pytest -m "not e2e" --cov` |
 | Flows | **5** | `autopilot list-flows` |
@@ -280,7 +280,7 @@ src/autopilot/
   notify/     base · console · email
   cli.py      argparse entry point
   runner.py   the one path a flow is run through
-tests/unit/   607 tests, WebDriver fully mocked
+tests/unit/   610 tests, WebDriver fully mocked
 tests/e2e/    13 tests, real headless browser
 tests/audit.py  AST helpers the convention guards are built on
 configs/      validated YAML
