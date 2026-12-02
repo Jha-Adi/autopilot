@@ -11,6 +11,9 @@ React form, and tells you when any of it changes.
   <img alt="coverage 96%" src="https://img.shields.io/badge/coverage-96%25-brightgreen">
 </p>
 
+> New to Selenium or the Page Object Model? [CODEBASE_GUIDE.md](CODEBASE_GUIDE.md) walks
+> through the whole codebase from zero: every layer, every file, and why each decision was made.
+
 ---
 
 ## What it does
